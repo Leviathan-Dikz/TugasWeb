@@ -47,7 +47,7 @@ $data = $stmt->fetchAll();
                 <td><?= e((string) $row['nama_siswa']) ?></td>
                 <td><?= e((string) $row['nama_kursus']) ?></td>
                 <td><?= e((string) $row['nama_instruktur']) ?></td>
-                <td>Rp <?= number_format((float) $row['biaya_kursus'], 0, ',', '.') ?></td>
+                <td>Rp <?= number_format((float) $row['biaya'], 0, ',', '.') ?></td>
             </tr>
         <?php endforeach ?>
     <?php endif ?>

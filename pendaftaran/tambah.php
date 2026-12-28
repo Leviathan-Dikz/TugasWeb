@@ -25,7 +25,7 @@ ORDER BY nama_siswa ASC")->fetchAll();
 $sql_kursus = "SELECT
 kursus.id_kursus,
 kursus.nama_kursus,
-kursus.biaya_kursus,
+kursus.biaya,
 instruktur.nama_instruktur
 FROM kursus
 INNER JOIN instruktur ON kursus.id_instruktur =
@@ -95,7 +95,7 @@ VALUES(:id_pendaftaran, :id_siswa, :id_kursus)");
                 <option value="<?= e((string) $k['id_kursus']) ?>">
                     <?= e((string) $k['id_kursus']) ?> - <?= e((string) $k['nama_kursus']) ?>
                     (<?= e((string) $k['nama_instruktur']) ?> - Rp <?=
-                                                                    number_format((float) $k['biaya_kursus'], 0, ',', '.') ?>)
+                                                                    number_format((float) $k['biaya'], 0, ',', '.') ?>)
                 </option>
             <?php endforeach; ?>
         </select>
@@ -103,4 +103,4 @@ VALUES(:id_pendaftaran, :id_siswa, :id_kursus)");
     <br><br>
     <button type="submit">Simpan Pendaftaran</button>
     <a href="index.php">Batal</a>
-</form>s
+</form>

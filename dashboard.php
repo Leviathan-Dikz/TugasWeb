@@ -8,18 +8,21 @@ requireRole(['admin', 'instruktur', 'siswa']);
 $role = currentUserRole();
 ?>
 <nav>
-    <?php if (in_array($role, ['admin', 'instruktur'], true)): ?>
-        <a href="/keamanan_kursus/pendaftaran/index.php" >Data Pendaftaran</a>
-            <a href="/keamanan_kursus/security/save_note.php">Catatan Rahasia</a>
-        <?php endif; ?>
-        <?php if ($role === 'admin'): ?>
-            <a href="/keamanan_kursus/pendaftaran/tambah.php">Tambah Pendaftaran</a>
-            <a href="/keamanan_kursus/security/encryption_demo.php">Demo Enkripsi</a>
-        <?php endif; ?>
-        <?php if ($role === 'siswa'): ?>
-            <a href="/keamanan_kursus/siswa/index.php">Halaman Siswa</a>
-        <?php endif; ?>
-        <a href="/keamanan_kursus/auth/logout.php">Logout</a>
+    <?php if ($role === 'admin'): ?>
+        <a href="/keamanan_kursus/pendaftaran/index.php">Data Pendaftaran</a>
+        <a href="/keamanan_kursus/pendaftaran/tambah.php">Tambah Pendaftaran</a>
+        <a href="/keamanan_kursus/admin/index.php">Kelola Siswa</a>
+        <a href="/keamanan_kursus/admin/tambah.php">Tambah Siswa</a>
+        <a href="/keamanan_kursus/security/save_note.php">Catatan Rahasia</a>
+        <a href="/keamanan_kursus/security/encryption_demo.php">Demo Enkripsi</a>
+    <?php elseif ($role === 'instruktur'): ?>
+        <a href="/keamanan_kursus/pendaftaran/index.php">Data Pendaftaran</a>
+        <a href="/keamanan_kursus/instruktur/index.php">Data Siswa</a>
+        <a href="/keamanan_kursus/security/save_note.php">Catatan Rahasia</a>
+    <?php elseif ($role === 'siswa'): ?>
+        <a href="/keamanan_kursus/siswa/index.php">Data Saya</a>
+    <?php endif; ?>
+    <a href="/keamanan_kursus/auth/logout.php">Logout</a>
 </nav>
 
 <h2>Dashboard</h2>
